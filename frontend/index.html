@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>Crypto Prices Live</title>
+</head>
+
+<body>
+  <h1>Crypto Price Example</h1>
+  <h2 id="price">Loading...</h2>
+
+  <script>
+    const ws = new WebSocket('ws://localhost:8080');
+
+    ws.onmessage = (event) => {
+      const message = JSON.parse(event.data);
+
+      if (message.type === 'btc_price') {
+        document.getElementById('price').innerHTML = `${message.data.price} USD @ ${message.data.timestamp}`;
+      }
+
+    }
+  </script>
+</body>
+
+</html>
